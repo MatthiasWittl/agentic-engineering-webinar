@@ -72,8 +72,22 @@ function markStageSolved(stage) {
   saveProgress();
   renderBattery();
   updateStatus();
+  playIgnition(stage.stage);
   showToast(stage.reward || "Lunte gezündet!");
   window.setTimeout(() => scrollToCurrentStage(), 150);
+}
+
+function playIgnition(stageNumber) {
+  const stageButton = document.querySelector(
+    `.stage[data-stage='${stageNumber}']`
+  );
+
+  if (!stageButton) {
+    return;
+  }
+
+  stageButton.classList.add("stage--burning");
+  window.setTimeout(() => stageButton.classList.remove("stage--burning"), 1400);
 }
 
 function closeDialog() {

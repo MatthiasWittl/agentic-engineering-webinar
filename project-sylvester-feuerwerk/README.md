@@ -33,6 +33,8 @@ Dann <http://localhost:3012> öffnen.
 - Der Fortschritt bleibt nach dem Neuladen erhalten. „Neu starten“ setzt ihn
   nach einer Bestätigung zurück.
 - Tastatur: Lunten und Antworten sind per Tab und Enter/Space bedienbar.
+- Bei aktivierter Systemeinstellung „Bewegung reduzieren“ sind Animationen
+  bewusst deaktiviert (Barrierefreiheit).
 
 ## Entwickler-Parameter
 

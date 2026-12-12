@@ -86,7 +86,17 @@ function renderStageButton(stage) {
     <span class="stage__icon" aria-hidden="true">${stateIcon(stageStateName)}</span>
     <span class="stage__body">
       <span class="stage__label">${escapeHtml(label)}</span>
-      <span class="stage__fuse" aria-hidden="true"><span class="stage__spark"></span></span>
+      <span class="stage__fuse" aria-hidden="true">
+        <span class="stage__burn"></span>
+        <span class="stage__spark"></span>
+        <span class="stage__particles">
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+        </span>
+      </span>
     </span>
     <span class="stage__hint">${stateLabel(stageStateName)}</span>
   `;
