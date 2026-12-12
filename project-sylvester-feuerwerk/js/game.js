@@ -399,10 +399,9 @@ function onSpeedclickTimeout(state) {
 /* ---------- Shared success path ---------- */
 
 function handleCorrect(stage) {
-  setFeedback("Richtig! Der Funke springt zur nächsten Lunte.", "success");
   disableInteractiveControls();
   markStageSolved(stage);
-  window.setTimeout(closeDialog, 800);
+  closeDialog();
 }
 
 function disableInteractiveControls() {

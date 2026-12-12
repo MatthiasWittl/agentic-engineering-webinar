@@ -24,5 +24,5 @@
 - Bestehender Fortschritt wird automatisch ins Profil „Spieler 1“ übernommen
 - Hinweis und Sitzungs-Fallback, wenn der Browser keinen dauerhaften Speicher
   erlaubt
-- Zündanimation und Belohnungs-Toast starten erst nach dem Schließen des
-  Fragefensters; das Finale folgt anschließend
+- Fragefenster schließt bei richtiger Antwort sofort; Zündanimation und
+  Belohnungs-Toast starten danach, das Finale folgt anschließend
