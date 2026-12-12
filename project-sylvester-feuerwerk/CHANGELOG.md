@@ -19,3 +19,8 @@
   Jahr!“-Gruß ergänzt
 - „Finale ansehen“-Button für abgeschlossene Batterien ergänzt
 - Datums-Logik final geprüft (31.12./1.1. spielbar, sonst gesperrt)
+- Lokale Profile ergänzt: Profil wechseln, anlegen (max. 6) und löschen
+- Fortschritt pro Profil gespeichert; Reset wirkt nur aufs aktive Profil
+- Bestehender Fortschritt wird automatisch ins Profil „Spieler 1“ übernommen
+- Hinweis und Sitzungs-Fallback, wenn der Browser keinen dauerhaften Speicher
+  erlaubt

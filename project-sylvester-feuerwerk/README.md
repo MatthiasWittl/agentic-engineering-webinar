@@ -28,6 +28,9 @@ Dann <http://localhost:3012> öffnen.
 
 - Nur die jeweils nächste Lunte ist zündbar; verriegelte Lunten sind nicht
   anklickbar und erklären ihren Zustand per Hinweis.
+- Profile: Im Kopfbereich das Profil wählen, über „Neues Profil“ eines anlegen
+  (maximal 6) oder das aktive Profil mit Bestätigung löschen. Jedes Profil hat
+  eigenen Fortschritt; „Neu starten“ wirkt nur auf das aktive Profil.
 - Klick auf eine zündbare Lunte öffnet die Aufgabe. Eine richtige Antwort
   zündet sie, eine falsche lässt sie bereit — erneuter Versuch ist möglich.
 - Aufgabentypen: Multiple Choice, Texteingabe (Stufen 5 und 10) und das
@@ -60,6 +63,7 @@ project-sylvester-feuerwerk/
 ├── js/
 │   ├── config.js        # Konstanten, Countdown-Toggle, URL-Overrides
 │   ├── data.js          # Stufen laden und validieren
+│   ├── profiles.js      # Profile, Speicherkapselung, Migration
 │   ├── state.js         # Fortschritt, Freischaltung, Datums-Sperre
 │   ├── ui.js            # Batterie rendern, Zustände, Toasts
 │   ├── game.js          # Dialog, Antwortprüfung, Belohnung
@@ -67,6 +71,15 @@ project-sylvester-feuerwerk/
 ├── index.html
 └── styles.css
 ```
+
+## Gespeicherte Daten (nur lokal im Browser)
+
+- `sylvester-profiles-v1` — Profilliste und aktives Profil
+- `sylvester-progress-v1:<profil-id>` — Fortschritt je Profil
+- Der frühere Key `sylvester-progress-v1` wird beim ersten Start automatisch
+  in das Profil „Spieler 1“ übernommen und danach entfernt.
+- Ist `localStorage` blockiert, läuft das Spiel nur für die aktuelle Sitzung
+  weiter und weist einmalig darauf hin.
 
 ## Abnahme-Checkliste
 
@@ -96,3 +109,14 @@ project-sylvester-feuerwerk/
       Fortschritt zurück; „Feuerwerk schließen“ behält ihn.
 - [ ] „Finale ansehen“ erscheint, sobald alle zwölf Lunten gezündet sind.
 - [ ] Bei `prefers-reduced-motion` erscheint das Finale ohne Daueranimation.
+- [ ] Beim ersten Start existiert das Profil „Spieler 1“; bestehender
+      Fortschritt wurde übernommen.
+- [ ] Ein neues Profil wird sofort aktiv und startet ohne gezündete Lunten.
+- [ ] Leere Namen und doppelte Namen (auch andere Groß-/Kleinschreibung)
+      werden mit einer Meldung abgelehnt.
+- [ ] Profilwechsel zeigt sofort den getrennten Fortschritt; nach Reload bleibt
+      das gewählte Profil aktiv.
+- [ ] „Neu starten“ setzt nur das aktive Profil zurück, andere bleiben erhalten.
+- [ ] Profil löschen fragt nach und entfernt dessen Fortschritt; das letzte
+      Profil kann nicht gelöscht werden.
+- [ ] Bei sechs Profilen ist „Neues Profil“ deaktiviert und der Hinweis sichtbar.
