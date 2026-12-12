@@ -2,6 +2,7 @@
 
 let activeStage = null;
 let speedclickState = null;
+let pendingIgnition = null;
 
 const SPEEDCLICK_SLOTS = [
   { left: 8, top: 14 },
@@ -398,10 +399,9 @@ function onSpeedclickTimeout(state) {
 /* ---------- Shared success path ---------- */
 
 function handleCorrect(stage) {
-  setFeedback("Richtig! Der Funke springt zur nächsten Lunte.", "success");
   disableInteractiveControls();
   markStageSolved(stage);
-  window.setTimeout(closeDialog, 800);
+  closeDialog();
 }
 
 function disableInteractiveControls() {
@@ -417,13 +417,12 @@ function markStageSolved(stage) {
   saveProgress();
   renderBattery();
   updateStatus();
-  playIgnition(stage.stage);
-  showToast(stage.reward || "Lunte gezündet!");
-  window.setTimeout(() => scrollToCurrentStage(), 150);
 
-  if (gameState.solvedStages.size === gameState.stages.length) {
-    window.setTimeout(showFinale, 950);
-  }
+  // The burn effect and reward are shown once the question dialog is gone.
+  pendingIgnition = {
+    stageNumber: stage.stage,
+    reward: stage.reward || "Lunte gezündet!",
+  };
 }
 
 function playIgnition(stageNumber) {
@@ -447,6 +446,19 @@ function closeDialog() {
 
   if (uiElements.dialog.open) {
     uiElements.dialog.close();
+  }
+
+  const ignition = pendingIgnition;
+  pendingIgnition = null;
+
+  if (ignition) {
+    playIgnition(ignition.stageNumber);
+    showToast(ignition.reward);
+    scrollToCurrentStage();
+
+    if (gameState.solvedStages.size === gameState.stages.length) {
+      window.setTimeout(showFinale, 1500);
+    }
   }
 
   const nextTarget =

@@ -501,16 +501,114 @@ body {
   position: absolute;
   top: 0;
   left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-300);
+  box-shadow:
+    0 0 12px var(--gold-400),
+    0 0 26px rgba(255, 154, 60, 0.75);
+  opacity: 0;
+}
+
+.stage__sparkler {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  margin-right: -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 87, 0.9));
+  box-shadow:
+    0 0 10px 3px rgba(255, 233, 184, 0.95),
+    12px -18px 0 0 #fff,
+    22px -4px 0 1px #ffd98a,
+    10px 20px 0 0 #ffe9b8,
+    30px 12px 0 0 #fff,
+    36px -18px 0 1px #ffc857,
+    2px -30px 0 0 #fff,
+    42px 4px 0 0 #ffd98a,
+    20px -28px 0 0 #fff,
+    34px 28px 0 0 #ffe9b8,
+    50px 18px 0 1px #ffc857,
+    6px 32px 0 0 #fff,
+    -14px -18px 0 0 #ffd98a,
+    -16px 12px 0 0 #fff,
+    58px -8px 0 0 #fff,
+    -22px 4px 0 0 #ffe9b8,
+    46px -30px 0 0 #fff,
+    26px 38px 0 0 #ffd98a,
+    64px 14px 0 1px #fff,
+    52px 34px 0 0 #ffe9b8;
+}
+
+.stage__sparkler::before,
+.stage__sparkler::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--gold-300);
-  box-shadow: 0 0 7px var(--gold-400);
+  background: #fff;
   opacity: 0;
+}
+
+.stage__sparkler::before {
+  box-shadow:
+    -20px -10px 0 0 #ffd98a,
+    28px -24px 0 0 #fff,
+    8px -40px 0 0 #ffe9b8,
+    50px 8px 0 0 #fff,
+    18px 36px 0 0 #ffd98a,
+    -24px 26px 0 0 #fff,
+    70px 16px 0 0 #ffe9b8,
+    38px -36px 0 0 #fff,
+    64px -18px 0 0 #ffc857,
+    -10px 42px 0 0 #fff,
+    56px 34px 0 0 #ffe9b8,
+    70px -4px 0 0 #fff;
+}
+
+.stage__sparkler::after {
+  box-shadow:
+    -28px 8px 0 0 #fff,
+    12px -12px 0 0 #ffc857,
+    40px -2px 0 0 #fff,
+    30px -34px 0 0 #ffd98a,
+    58px -20px 0 0 #fff,
+    26px 44px 0 0 #ffe9b8,
+    -6px 32px 0 0 #fff,
+    48px 40px 0 0 #ffd98a,
+    66px 6px 0 1px #fff,
+    -18px -28px 0 0 #ffe9b8,
+    60px -38px 0 0 #fff,
+    14px 54px 0 0 #ffc857;
 }
 
 .stage--burning .stage__burn {
   animation: fuse-burn 900ms ease-out forwards;
+}
+
+.stage--burning .stage__sparkler {
+  animation: sparkler-flicker 520ms ease-out forwards;
+  animation-delay: 620ms;
+}
+
+.stage--burning .stage__sparkler::before {
+  animation: sparkler-flicker 420ms ease-out forwards;
+  animation-delay: 660ms;
+}
+
+.stage--burning .stage__sparkler::after {
+  animation: sparkler-flicker 480ms ease-out forwards;
+  animation-delay: 700ms;
 }
 
 .stage--burning .stage__particle {
@@ -518,37 +616,63 @@ body {
 }
 
 .stage__particle:nth-child(1) {
-  --tx: 16px;
-  --ty: -14px;
-  animation-delay: 600ms;
+  --tx: 38px;
+  --ty: -32px;
+  animation-delay: 645ms;
 }
 
 .stage__particle:nth-child(2) {
-  --tx: 12px;
-  --ty: 10px;
-  animation-delay: 630ms;
+  --tx: 28px;
+  --ty: 26px;
+  animation-delay: 675ms;
 }
 
 .stage__particle:nth-child(3) {
-  --tx: 24px;
-  --ty: -4px;
-  animation-delay: 660ms;
+  --tx: 52px;
+  --ty: -8px;
+  animation-delay: 705ms;
 }
 
 .stage__particle:nth-child(4) {
-  --tx: 8px;
-  --ty: -20px;
-  animation-delay: 690ms;
+  --tx: 18px;
+  --ty: -46px;
+  animation-delay: 735ms;
 }
 
 .stage__particle:nth-child(5) {
-  --tx: 20px;
-  --ty: 16px;
-  animation-delay: 720ms;
+  --tx: 46px;
+  --ty: 34px;
+  animation-delay: 765ms;
+}
+
+.stage__particle:nth-child(6) {
+  --tx: 44px;
+  --ty: -38px;
+  animation-delay: 620ms;
+}
+
+.stage__particle:nth-child(7) {
+  --tx: 60px;
+  --ty: 6px;
+  animation-delay: 650ms;
+}
+
+.stage__particle:nth-child(8) {
+  --tx: 22px;
+  --ty: 42px;
+  animation-delay: 680ms;
+}
+
+.stage__particle:nth-child(9) {
+  --tx: 62px;
+  --ty: -18px;
+  animation-delay: 710ms;
 }
 
 .stage--burning {
-  animation: stage-flare 900ms ease-out;
+  animation:
+    stage-flare 520ms ease-out 620ms,
+    stage-pop 320ms ease-out 620ms;
 }
 
 @keyframes fuse-burn {
@@ -580,16 +704,57 @@ body {
   }
 }
 
+@keyframes sparkler-flicker {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  32% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 @keyframes stage-flare {
   0% {
     box-shadow:
-      0 0 0 0 rgba(255, 200, 87, 0.55),
+      0 0 0 0 rgba(255, 200, 87, 0.7),
+      0 0 45px rgba(255, 154, 60, 0.55),
       var(--shadow-card);
   }
   100% {
     box-shadow:
-      0 0 0 16px rgba(255, 200, 87, 0),
+      0 0 0 30px rgba(255, 200, 87, 0),
+      0 0 0 0 rgba(255, 154, 60, 0),
       var(--shadow-card);
+  }
+}
+
+@keyframes stage-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.035);
   }
 }
 
@@ -1255,11 +1420,37 @@ body {
   margin: 0;
   color: var(--gold-200);
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-size: clamp(2.4rem, 10vw, 4.4rem);
   line-height: 1.05;
   text-shadow: 0 0 50px rgba(255, 200, 87, 0.6);
   text-wrap: balance;
-  animation: title-in 0.6s ease-out;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.finale__title--growing {
+  will-change: transform, opacity, filter;
+  animation: finale-title-grow 9000ms cubic-bezier(0.22, 0.61, 0.24, 1) both;
+}
+
+@keyframes finale-title-grow {
+  0% {
+    opacity: 0;
+    transform: scale(0.16);
+    filter: blur(10px);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
 }
 
 .finale__subtitle {
@@ -1267,6 +1458,7 @@ body {
   margin: 0;
   color: var(--ink-300);
   text-wrap: pretty;
+  animation: finale-fade-in 0.5s ease-out;
 }
 
 .finale__actions {
@@ -1275,6 +1467,7 @@ body {
   justify-content: center;
   gap: 10px;
   margin-top: 8px;
+  animation: finale-fade-in 0.5s ease-out;
 }
 
 .finale__skip {
@@ -1295,14 +1488,12 @@ body {
   }
 }
 
-@keyframes title-in {
+@keyframes finale-fade-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
