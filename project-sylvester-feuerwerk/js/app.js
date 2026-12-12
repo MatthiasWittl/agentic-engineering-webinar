@@ -27,6 +27,7 @@ function bindStaticEvents() {
 
   uiElements.resetButton.addEventListener("click", onResetClicked);
   uiElements.retryButton.addEventListener("click", initApp);
+  uiElements.finaleButton.addEventListener("click", showFinale);
 
   document
     .getElementById("close-dialog")
@@ -34,7 +35,30 @@ function bindStaticEvents() {
 
   uiElements.dialog.addEventListener("cancel", () => {
     activeStage = null;
+    stopSpeedclick();
   });
+
+  document
+    .getElementById("finale-skip")
+    .addEventListener("click", showFinaleResult);
+  document
+    .getElementById("finale-restart")
+    .addEventListener("click", onFinaleRestart);
+  document
+    .getElementById("finale-close")
+    .addEventListener("click", hideFinale);
+
+  finaleElements.dialog.addEventListener("cancel", () => {
+    stopFinaleAnimation();
+  });
+}
+
+function restartGame() {
+  resetProgress();
+  renderBattery();
+  updateStatus();
+  showToast("Neue Runde — die Batterie ist wieder scharf.");
+  scrollToCurrentStage();
 }
 
 function onResetClicked() {
@@ -46,11 +70,12 @@ function onResetClicked() {
     return;
   }
 
-  resetProgress();
-  renderBattery();
-  updateStatus();
-  showToast("Neue Runde — die Batterie ist wieder scharf.");
-  scrollToCurrentStage();
+  restartGame();
+}
+
+function onFinaleRestart() {
+  hideFinale();
+  restartGame();
 }
 
 bindStaticEvents();

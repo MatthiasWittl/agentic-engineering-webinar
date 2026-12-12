@@ -4,6 +4,7 @@ const uiElements = {
   battery: document.getElementById("battery"),
   progress: document.getElementById("progress"),
   resetButton: document.getElementById("reset-button"),
+  finaleButton: document.getElementById("finale-button"),
   countdownNote: document.getElementById("countdown-note"),
   toastRegion: document.getElementById("toast-region"),
   errorPanel: document.getElementById("error-panel"),
@@ -107,14 +108,16 @@ function renderStageButton(stage) {
 function updateStatus() {
   const total = gameState.stages.length;
   const solved = gameState.solvedStages.size;
+  const allSolved = total > 0 && solved === total;
 
-  if (total > 0 && solved === total) {
+  if (allSolved) {
     uiElements.progress.textContent = `Alle ${total} Lunten gezündet`;
   } else {
     uiElements.progress.textContent = `${solved} von ${total} Lunten gezündet`;
   }
 
   uiElements.resetButton.hidden = !hasProgress();
+  uiElements.finaleButton.hidden = !allSolved;
   updateCountdownNote();
 }
 
