@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sylvester-Feuerwerk-Batterie: Zünde Lunte für Lunte bis zum großen Mitternachts-Finale."
+    />
+    <title>Feuerwerks-Batterie · Silvester</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky__stars"></div>
+      <div class="sky__glow"></div>
+      <div class="sky__moon"></div>
+      <svg
+        class="sky__skyline"
+        viewBox="0 0 1200 220"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          d="M0 220V140h40v-20h30v40h30V90h30v40h40v-20h40v60h40V100h30V70h20v80h40v-30h40v60h40V130h40v-35h40v50h40v-30h40v50h40V85h40v40h40v-20h40v70h40v-40h40V95h40v55h40v-30h40v60h40V140h40v-40h40v55h40v-30h40v60h40v-35h40v70h20v-60h20v120H0Z"
+        />
+      </svg>
+    </div>
+
+    <main class="app">
+      <header class="app__header">
+        <p class="app__eyebrow">31. Dezember · kurz vor Mitternacht</p>
+        <h1 class="app__title">Feuerwerks-Batterie</h1>
+        <p class="app__intro">
+          Beantworte jede Frage richtig, damit der Funke zur nächsten Lunte
+          springt. Zwölf Lunten trennen dich vom großen Mitternachts-Finale.
+        </p>
+        <div class="app__status">
+          <p class="progress" id="progress" aria-live="polite">
+            0 von 12 Lunten gezündet
+          </p>
+          <button
+            class="button button--ghost"
+            id="reset-button"
+            type="button"
+            hidden
+          >
+            Neu starten
+          </button>
+        </div>
+      </header>
+
+      <p class="notice" id="countdown-note" role="status" hidden></p>
+
+      <ol
+        class="battery"
+        id="battery"
+        aria-label="Feuerwerksbatterie: Stufe 1 unten bis Stufe 12 oben"
+      ></ol>
+
+      <section class="error-panel" id="error-panel" hidden>
+        <h2 class="error-panel__title">Batterie nicht erreichbar</h2>
+        <p>
+          Die Stufendaten konnten nicht geladen werden. Starte den lokalen
+          Datenserver im Repository-Hauptordner:
+        </p>
+        <code class="error-panel__command"
+          >npx json-server project-sylvester-feuerwerk/backend/db.json -s
+          project-sylvester-feuerwerk</code
+        >
+        <p class="error-panel__detail" id="error-detail"></p>
+        <button class="button" id="retry-button" type="button">
+          Erneut versuchen
+        </button>
+      </section>
+
+      <footer class="app__footer">
+        <p>Zünden auf eigene Gefahr — und mit viel Glück fürs neue Jahr.</p>
+      </footer>
+    </main>
+
+    <div
+      class="toast-region"
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <dialog class="dialog" id="question-dialog" aria-labelledby="question-title">
+      <div class="dialog__inner">
+        <p class="dialog__eyebrow" id="question-eyebrow"></p>
+        <h2 class="dialog__title" id="question-title"></h2>
+        <div class="dialog__options" id="question-options"></div>
+        <p
+          class="dialog__feedback"
+          id="question-feedback"
+          role="status"
+          aria-live="assertive"
+        ></p>
+        <div class="dialog__actions">
+          <button class="button button--ghost" id="close-dialog" type="button">
+            Schließen
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">
+        Für die Feuerwerks-Batterie wird JavaScript benötigt. Bitte aktiviere es
+        in deinem Browser.
+      </p>
+    </noscript>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

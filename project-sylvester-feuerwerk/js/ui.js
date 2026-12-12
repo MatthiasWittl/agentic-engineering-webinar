@@ -1,0 +1,162 @@
+"use strict";
+
+const uiElements = {
+  battery: document.getElementById("battery"),
+  progress: document.getElementById("progress"),
+  resetButton: document.getElementById("reset-button"),
+  countdownNote: document.getElementById("countdown-note"),
+  toastRegion: document.getElementById("toast-region"),
+  errorPanel: document.getElementById("error-panel"),
+  errorDetail: document.getElementById("error-detail"),
+  retryButton: document.getElementById("retry-button"),
+  dialog: document.getElementById("question-dialog"),
+};
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function stateLabel(stageStateName) {
+  if (stageStateName === "lit") {
+    return "gezündet";
+  }
+  if (stageStateName === "ready") {
+    return "zünden";
+  }
+  return "verriegelt";
+}
+
+function stateIcon(stageStateName) {
+  if (stageStateName === "lit") {
+    return "✅";
+  }
+  if (stageStateName === "ready") {
+    return "✨";
+  }
+  return "🔒";
+}
+
+function getStageState(stageNumber) {
+  if (isSolved(stageNumber)) {
+    return "lit";
+  }
+  if (canPlayStage(stageNumber)) {
+    return "ready";
+  }
+  return "locked";
+}
+
+function renderBattery() {
+  uiElements.battery.innerHTML = "";
+
+  for (const stage of gameState.stages) {
+    const item = document.createElement("li");
+    item.className = "battery__stage";
+    item.dataset.stage = String(stage.stage);
+    item.appendChild(renderStageButton(stage));
+    uiElements.battery.appendChild(item);
+  }
+}
+
+function renderStageButton(stage) {
+  const stageStateName = getStageState(stage.stage);
+  const isFinalStage = stage.stage === gameState.stages.length;
+  const label = stage.fuseLabel || `Lunte ${stage.stage}`;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "stage";
+  if (isFinalStage) {
+    button.classList.add("stage--final");
+  }
+  button.dataset.stage = String(stage.stage);
+  button.dataset.state = stageStateName;
+  button.setAttribute(
+    "aria-disabled",
+    stageStateName === "locked" ? "true" : "false"
+  );
+  button.setAttribute("aria-label", `${label}, ${stateLabel(stageStateName)}`);
+
+  button.innerHTML = `
+    <span class="stage__icon" aria-hidden="true">${stateIcon(stageStateName)}</span>
+    <span class="stage__body">
+      <span class="stage__label">${escapeHtml(label)}</span>
+      <span class="stage__fuse" aria-hidden="true"><span class="stage__spark"></span></span>
+    </span>
+    <span class="stage__hint">${stateLabel(stageStateName)}</span>
+  `;
+
+  return button;
+}
+
+function updateStatus() {
+  const total = gameState.stages.length;
+  const solved = gameState.solvedStages.size;
+
+  if (total > 0 && solved === total) {
+    uiElements.progress.textContent = `Alle ${total} Lunten gezündet`;
+  } else {
+    uiElements.progress.textContent = `${solved} von ${total} Lunten gezündet`;
+  }
+
+  uiElements.resetButton.hidden = !hasProgress();
+  updateCountdownNote();
+}
+
+function updateCountdownNote() {
+  const noteIsVisible = APP_CONFIG.countdownEnabled && isCountdownLocked();
+
+  uiElements.countdownNote.hidden = !noteIsVisible;
+  uiElements.countdownNote.textContent = noteIsVisible
+    ? "Zu früh dran — die Batterie zündet erst am 31.12. und am 1.1.!"
+    : "";
+}
+
+function showToast(message) {
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = message;
+  uiElements.toastRegion.appendChild(toast);
+
+  window.setTimeout(() => {
+    toast.classList.add("toast--leaving");
+    window.setTimeout(() => toast.remove(), 250);
+  }, APP_CONFIG.toastDurationMs);
+}
+
+function showDataError(error) {
+  uiElements.battery.hidden = true;
+  uiElements.errorPanel.hidden = false;
+  uiElements.errorDetail.textContent =
+    error && error.message ? error.message : "Unbekannter Fehler.";
+}
+
+function hideDataError() {
+  uiElements.battery.hidden = false;
+  uiElements.errorPanel.hidden = true;
+  uiElements.errorDetail.textContent = "";
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function scrollToCurrentStage() {
+  const readyStage = document.querySelector(".stage[data-state='ready']");
+  const litStages = document.querySelectorAll(".stage[data-state='lit']");
+  const target = readyStage || litStages[litStages.length - 1];
+
+  if (!target) {
+    return;
+  }
+
+  target.scrollIntoView({
+    block: "center",
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
+}
