@@ -28,11 +28,16 @@ Dann <http://localhost:3012> öffnen.
 
 - Nur die jeweils nächste Lunte ist zündbar; verriegelte Lunten sind nicht
   anklickbar und erklären ihren Zustand per Hinweis.
-- Klick auf eine zündbare Lunte öffnet die Frage. Eine richtige Antwort
+- Klick auf eine zündbare Lunte öffnet die Aufgabe. Eine richtige Antwort
   zündet sie, eine falsche lässt sie bereit — erneuter Versuch ist möglich.
+- Aufgabentypen: Multiple Choice, Texteingabe (Stufen 5 und 10) und das
+  Raketen-Mini-Game (Stufe 7, inklusive Schalter „Ohne Zeitdruck spielen“).
+- Nach der letzten Lunte startet das Mitternachts-Finale; „Finale ansehen“
+  holt es später erneut auf den Bildschirm.
 - Der Fortschritt bleibt nach dem Neuladen erhalten. „Neu starten“ setzt ihn
   nach einer Bestätigung zurück.
-- Tastatur: Lunten und Antworten sind per Tab und Enter/Space bedienbar.
+- Tastatur: Lunten, Antworten und Raketen sind per Tab und Enter/Space
+  bedienbar; im Mini-Game zünden zusätzlich die Zifferntasten 1–8.
 - Bei aktivierter Systemeinstellung „Bewegung reduzieren“ sind Animationen
   bewusst deaktiviert (Barrierefreiheit).
 
@@ -63,7 +68,7 @@ project-sylvester-feuerwerk/
 └── styles.css
 ```
 
-## Abnahme-Checkliste (Epic 1)
+## Abnahme-Checkliste
 
 - [ ] Beim ersten Laden ist nur Lunte 1 zündbar, Stufen 2–12 sind verriegelt.
 - [ ] Verriegelte Lunten öffnen keinen Dialog, sondern nennen den Grund.
@@ -79,8 +84,15 @@ project-sylvester-feuerwerk/
 - [ ] `?countdown=1&date=2026-12-31`: Batterie spielbar, keine Sperre.
 - [ ] Bedienung ausschließlich per Tastatur funktioniert (sichtbarer Fokus).
 - [ ] Bei `prefers-reduced-motion` laufen keine Dauer-Animationen.
-
-## Noch nicht enthalten (Epic 2)
-
-- Aufgabentypen `text` und `speedclick`
-- Großes Mitternachts-Finale
+- [ ] Stufe 5 und 10 sind Texteingaben; „bleigiessen“ wird als „Bleigießen“
+      akzeptiert, eine falsche Eingabe erzeugt einen Blindgänger.
+- [ ] Stufe 7 zeigt fünf Raketen; Fehlklick setzt die Reihe zurück, ein
+      vollständiger Durchlauf 1→5 zündet die Lunte.
+- [ ] „Ohne Zeitdruck spielen“ blendet den Zeitbalken aus und hebt das Limit
+      auf; ohne Häkchen läuft die 15-Sekunden-Anzeige.
+- [ ] Nach Lunte 12 startet das Mitternachts-Finale automatisch
+      (Countdown, Feuerwerk, „Frohes Neues Jahr!“).
+- [ ] „Überspringen“ zeigt den Gruß sofort; „Neue Runde“ setzt den
+      Fortschritt zurück; „Feuerwerk schließen“ behält ihn.
+- [ ] „Finale ansehen“ erscheint, sobald alle zwölf Lunten gezündet sind.
+- [ ] Bei `prefers-reduced-motion` erscheint das Finale ohne Daueranimation.

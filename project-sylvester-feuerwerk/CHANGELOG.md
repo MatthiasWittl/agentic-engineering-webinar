@@ -11,3 +11,11 @@
   Bestätigung ergänzt
 - Countdown-Toggle (Standard aus) und Datums-Sperre für 31.12./1.1. vorbereitet
 - Projekt-README mit Startbefehl und Prüf-Checkliste ergänzt
+- Texteingabe-Aufgaben für Stufe 5 und 10 ergänzt, inklusive toleranter
+  Antwortprüfung (Groß-/Kleinschreibung, ß/ss, Leerraum)
+- Raketen-Mini-Game für Stufe 7 ergänzt: Reihenfolge, Zeitlimit,
+  Tastaturbedienung und „Ohne Zeitdruck“
+- Mitternachts-Finale mit Countdown, Canvas-Feuerwerk und „Frohes Neues
+  Jahr!“-Gruß ergänzt
+- „Finale ansehen“-Button für abgeschlossene Batterien ergänzt
+- Datums-Logik final geprüft (31.12./1.1. spielbar, sonst gesperrt)
