@@ -35,6 +35,28 @@
           Beantworte jede Frage richtig, damit der Funke zur nächsten Lunte
           springt. Zwölf Lunten trennen dich vom großen Mitternachts-Finale.
         </p>
+        <section class="profile-bar" aria-labelledby="profile-label">
+          <label class="profile-bar__label" id="profile-label" for="profile-select">
+            Profil
+          </label>
+          <select class="profile-bar__select" id="profile-select"></select>
+          <button
+            class="button button--ghost"
+            id="new-profile-button"
+            type="button"
+          >
+            Neues Profil
+          </button>
+          <button
+            class="button button--ghost"
+            id="delete-profile-button"
+            type="button"
+          >
+            Profil löschen
+          </button>
+          <p class="profile-bar__hint" id="profile-hint" hidden></p>
+        </section>
+
         <div class="app__status">
           <p class="progress" id="progress" aria-live="polite">
             0 von 12 Lunten gezündet
@@ -115,6 +137,49 @@
       </div>
     </dialog>
 
+    <dialog
+      class="dialog profile-dialog"
+      id="profile-dialog"
+      aria-labelledby="profile-dialog-title"
+    >
+      <div class="dialog__inner">
+        <p class="dialog__eyebrow">Neues Profil</p>
+        <h2 class="dialog__title" id="profile-dialog-title">Wer spielt mit?</h2>
+        <form class="answer-form" id="profile-form" novalidate>
+          <label class="visually-hidden" for="profile-name">
+            Name des Profils
+          </label>
+          <input
+            class="text-input"
+            id="profile-name"
+            name="profile-name"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="Name eingeben …"
+          />
+          <p
+            class="dialog__feedback"
+            id="profile-feedback"
+            role="status"
+            aria-live="assertive"
+          ></p>
+          <div class="dialog__actions">
+            <button
+              class="button button--ghost"
+              id="profile-cancel"
+              type="button"
+            >
+              Abbrechen
+            </button>
+            <button class="button" id="profile-create" type="submit">
+              Anlegen
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
     <dialog class="finale-dialog" id="finale" aria-label="Mitternachts-Finale">
       <canvas class="finale__canvas" id="finale-canvas" aria-hidden="true"></canvas>
       <div class="finale__content">
@@ -154,6 +219,7 @@
 
     <script src="js/config.js"></script>
     <script src="js/data.js"></script>
+    <script src="js/profiles.js"></script>
     <script src="js/state.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/finale.js"></script>

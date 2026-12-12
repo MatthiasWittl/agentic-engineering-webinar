@@ -254,6 +254,81 @@ body {
   box-shadow: none;
 }
 
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Profiles ---------- */
+
+.profile-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-bar__label {
+  color: var(--ink-300);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-bar__select {
+  max-width: 190px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: #101731;
+  color: var(--ink-100);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.profile-bar__select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.profile-bar .button {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.profile-bar__hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  .profile-bar__label {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .profile-bar__select {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .profile-bar .button {
+    flex: 1 1 calc(50% - 5px);
+  }
+}
+
 /* ---------- Countdown notice ---------- */
 
 .notice {
