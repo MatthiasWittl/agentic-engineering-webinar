@@ -594,21 +594,21 @@ body {
 
 .stage--burning .stage__burn {
   animation: fuse-burn 900ms ease-out forwards;
-  box-shadow: 0 0 22px 7px rgba(255, 200, 87, 0.85);
 }
 
 .stage--burning .stage__sparkler {
-  animation: sparkler-flicker 900ms ease-out forwards;
+  animation: sparkler-flicker 520ms ease-out forwards;
+  animation-delay: 620ms;
 }
 
 .stage--burning .stage__sparkler::before {
-  animation: sparkler-flicker 620ms ease-out forwards;
-  animation-delay: 80ms;
+  animation: sparkler-flicker 420ms ease-out forwards;
+  animation-delay: 660ms;
 }
 
 .stage--burning .stage__sparkler::after {
-  animation: sparkler-flicker 760ms ease-out forwards;
-  animation-delay: 140ms;
+  animation: sparkler-flicker 480ms ease-out forwards;
+  animation-delay: 700ms;
 }
 
 .stage--burning .stage__particle {
@@ -618,61 +618,61 @@ body {
 .stage__particle:nth-child(1) {
   --tx: 38px;
   --ty: -32px;
-  animation-delay: 600ms;
+  animation-delay: 645ms;
 }
 
 .stage__particle:nth-child(2) {
   --tx: 28px;
   --ty: 26px;
-  animation-delay: 630ms;
+  animation-delay: 675ms;
 }
 
 .stage__particle:nth-child(3) {
   --tx: 52px;
   --ty: -8px;
-  animation-delay: 660ms;
+  animation-delay: 705ms;
 }
 
 .stage__particle:nth-child(4) {
   --tx: 18px;
   --ty: -46px;
-  animation-delay: 690ms;
+  animation-delay: 735ms;
 }
 
 .stage__particle:nth-child(5) {
   --tx: 46px;
   --ty: 34px;
-  animation-delay: 720ms;
+  animation-delay: 765ms;
 }
 
 .stage__particle:nth-child(6) {
   --tx: 44px;
   --ty: -38px;
-  animation-delay: 585ms;
+  animation-delay: 620ms;
 }
 
 .stage__particle:nth-child(7) {
   --tx: 60px;
   --ty: 6px;
-  animation-delay: 615ms;
+  animation-delay: 650ms;
 }
 
 .stage__particle:nth-child(8) {
   --tx: 22px;
   --ty: 42px;
-  animation-delay: 645ms;
+  animation-delay: 680ms;
 }
 
 .stage__particle:nth-child(9) {
   --tx: 62px;
   --ty: -18px;
-  animation-delay: 675ms;
+  animation-delay: 710ms;
 }
 
 .stage--burning {
   animation:
-    stage-flare 900ms ease-out,
-    stage-pop 420ms ease-out;
+    stage-flare 520ms ease-out 620ms,
+    stage-pop 320ms ease-out 620ms;
 }
 
 @keyframes fuse-burn {
