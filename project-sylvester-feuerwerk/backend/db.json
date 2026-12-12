@@ -1,0 +1,112 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "type": "mc",
+      "question": "Welches Land begrüßt das neue Jahr traditionell als erstes?",
+      "options": ["Australien", "Neuseeland", "Kiribati", "Fidschi"],
+      "correctIndex": 2,
+      "reward": "✨ Funke gezündet — Lunte 1 brennt!",
+      "fuseLabel": "Lunte 1"
+    },
+    {
+      "stage": 2,
+      "type": "mc",
+      "question": "Welcher Papst gab dem 31. Dezember seinen Namen?",
+      "options": ["Gregor I.", "Silvester I.", "Leo I.", "Pius X."],
+      "correctIndex": 1,
+      "reward": "🎇 Die zweite Lunte zischt los!",
+      "fuseLabel": "Lunte 2"
+    },
+    {
+      "stage": 3,
+      "type": "mc",
+      "question": "Was schießt man in der Silvesternacht traditionell in den Himmel?",
+      "options": ["Drachen", "Raketen", "Luftballons", "Seifenblasen"],
+      "correctIndex": 1,
+      "reward": "🚀 Raketenklar — Lunte 3 gezündet!",
+      "fuseLabel": "Lunte 3"
+    },
+    {
+      "stage": 4,
+      "type": "mc",
+      "question": "Welches Gebäck isst man in Berlin traditionell zu Silvester?",
+      "options": ["Brezel", "Croissant", "Muffin", "Berliner Pfannkuchen"],
+      "correctIndex": 3,
+      "reward": "🍩 Süßes Glück für Lunte 4!",
+      "fuseLabel": "Lunte 4"
+    },
+    {
+      "stage": 5,
+      "type": "mc",
+      "question": "Wie heißt der Brauch, bei dem flüssiges Blei in kaltes Wasser gegossen wird?",
+      "options": ["Kaffeesatzlesen", "Gläserrücken", "Bleigießen", "Kartenlegen"],
+      "correctIndex": 2,
+      "reward": "🔮 Die Zukunft glüht — Lunte 5 brennt!",
+      "fuseLabel": "Lunte 5"
+    },
+    {
+      "stage": 6,
+      "type": "mc",
+      "question": "Welcher Gruß ist zu Silvester typisch?",
+      "options": ["Frohe Ostern!", "Guten Rutsch!", "Schöne Ferien!", "Guten Appetit!"],
+      "correctIndex": 1,
+      "reward": "🎉 Guter Rutsch — Lunte 6 gezündet!",
+      "fuseLabel": "Lunte 6"
+    },
+    {
+      "stage": 7,
+      "type": "mc",
+      "question": "Was bedeutet es, wenn man zu Silvester einen Schornsteinfeger trifft?",
+      "options": ["Pech", "Regen", "Besuch", "Glück"],
+      "correctIndex": 3,
+      "reward": "🍀 Glück sprüht — Lunte 7 brennt!",
+      "fuseLabel": "Lunte 7"
+    },
+    {
+      "stage": 8,
+      "type": "mc",
+      "question": "Womit stößt man um Mitternacht traditionell an?",
+      "options": ["Kakao", "Sekt", "Kaffee", "Milch"],
+      "correctIndex": 1,
+      "reward": "🥂 Prost — Lunte 8 gezündet!",
+      "fuseLabel": "Lunte 8"
+    },
+    {
+      "stage": 9,
+      "type": "mc",
+      "question": "Welches Tier gilt als Glücksbringer für das neue Jahr?",
+      "options": ["Katze", "Esel", "Schwein", "Hahn"],
+      "correctIndex": 2,
+      "reward": "🐷 Glücksschwein — Lunte 9 brennt!",
+      "fuseLabel": "Lunte 9"
+    },
+    {
+      "stage": 10,
+      "type": "mc",
+      "question": "Wie nennt man den Zeitpunkt exakt um 0 Uhr?",
+      "options": ["Mittag", "Morgengrauen", "Abendbrot", "Mitternacht"],
+      "correctIndex": 3,
+      "reward": "🌙 Mitternacht naht — Lunte 10 gezündet!",
+      "fuseLabel": "Lunte 10"
+    },
+    {
+      "stage": 11,
+      "type": "mc",
+      "question": "In welchem Land isst man zu Silvester traditionell zwölf Weintrauben?",
+      "options": ["Italien", "Spanien", "Frankreich", "Portugal"],
+      "correctIndex": 1,
+      "reward": "🍇 Zwölf Trauben, zwölf Wünsche — Lunte 11 brennt!",
+      "fuseLabel": "Lunte 11"
+    },
+    {
+      "stage": 12,
+      "type": "mc",
+      "question": "Wie heißt das Fest am 31. Dezember in Deutschland?",
+      "options": ["Halloween", "Karneval", "Silvester", "Ostern"],
+      "correctIndex": 2,
+      "reward": "🌟 Die letzte Lunte ist gezündet!",
+      "fuseLabel": "Finale · Lunte 12"
+    }
+  ]
+}
