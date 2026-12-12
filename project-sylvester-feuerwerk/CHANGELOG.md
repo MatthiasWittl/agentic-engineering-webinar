@@ -30,3 +30,5 @@
   Belohnungs-Toast starten danach, das Finale folgt anschließend
 - Zündanimation deutlich vergrößert: Wunderkerzen-Funkencluster erscheint erst
   am Endpunkt der Lunte, wenn diese abgebrannt ist — nicht währenddessen
+- Die nächste Lunte ist während der Zündanimation gesperrt und zeigt
+  „einen Moment“ statt „verriegelt“; erst danach wird sie zündbar

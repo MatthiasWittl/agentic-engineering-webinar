@@ -33,6 +33,11 @@ function openStage(stageNumber) {
     return;
   }
 
+  if (isIgnitionBlocking() && stageNumber === getIgnitionTargetStage()) {
+    showToast("Einen Moment — die Lunte brennt noch.");
+    return;
+  }
+
   if (!canPlayStage(stageNumber)) {
     showToast("Diese Lunte ist noch verriegelt.");
     return;
@@ -426,16 +431,25 @@ function markStageSolved(stage) {
 }
 
 function playIgnition(stageNumber) {
+  startIgnitionLock(stageNumber);
+  refreshStageStates();
+
   const stageButton = document.querySelector(
     `.stage[data-stage='${stageNumber}']`
   );
 
-  if (!stageButton) {
-    return;
+  if (stageButton) {
+    stageButton.classList.add("stage--burning");
   }
 
-  stageButton.classList.add("stage--burning");
-  window.setTimeout(() => stageButton.classList.remove("stage--burning"), 1400);
+  window.setTimeout(() => {
+    endIgnitionLock();
+    document
+      .querySelectorAll(".stage--burning")
+      .forEach((button) => button.classList.remove("stage--burning"));
+    refreshStageStates();
+    scrollToCurrentStage();
+  }, APP_CONFIG.ignitionDurationMs);
 }
 
 /* ---------- Dialog lifecycle ---------- */
@@ -463,6 +477,7 @@ function closeDialog() {
 
   const nextTarget =
     document.querySelector(".stage[data-state='ready']") ||
+    document.querySelector(".stage[data-state='waiting']") ||
     (!uiElements.finaleButton.hidden ? uiElements.finaleButton : null);
 
   if (nextTarget) {

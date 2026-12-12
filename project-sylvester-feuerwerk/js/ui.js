@@ -36,6 +36,9 @@ function stateLabel(stageStateName) {
   if (stageStateName === "ready") {
     return "zünden";
   }
+  if (stageStateName === "waiting") {
+    return "einen Moment";
+  }
   return "verriegelt";
 }
 
@@ -46,6 +49,9 @@ function stateIcon(stageStateName) {
   if (stageStateName === "ready") {
     return "✨";
   }
+  if (stageStateName === "waiting") {
+    return "⏳";
+  }
   return "🔒";
 }
 
@@ -53,6 +59,11 @@ function getStageState(stageNumber) {
   if (isSolved(stageNumber)) {
     return "lit";
   }
+
+  if (isIgnitionBlocking() && stageNumber === getIgnitionTargetStage()) {
+    return "waiting";
+  }
+
   if (canPlayStage(stageNumber)) {
     return "ready";
   }
@@ -72,7 +83,6 @@ function renderBattery() {
 }
 
 function renderStageButton(stage) {
-  const stageStateName = getStageState(stage.stage);
   const isFinalStage = stage.stage === gameState.stages.length;
   const label = stage.fuseLabel || `Lunte ${stage.stage}`;
 
@@ -83,15 +93,9 @@ function renderStageButton(stage) {
     button.classList.add("stage--final");
   }
   button.dataset.stage = String(stage.stage);
-  button.dataset.state = stageStateName;
-  button.setAttribute(
-    "aria-disabled",
-    stageStateName === "locked" ? "true" : "false"
-  );
-  button.setAttribute("aria-label", `${label}, ${stateLabel(stageStateName)}`);
 
   button.innerHTML = `
-    <span class="stage__icon" aria-hidden="true">${stateIcon(stageStateName)}</span>
+    <span class="stage__icon" aria-hidden="true"></span>
     <span class="stage__body">
       <span class="stage__label">${escapeHtml(label)}</span>
       <span class="stage__fuse" aria-hidden="true">
@@ -111,10 +115,35 @@ function renderStageButton(stage) {
         </span>
       </span>
     </span>
-    <span class="stage__hint">${stateLabel(stageStateName)}</span>
+    <span class="stage__hint"></span>
   `;
 
+  updateStageButtonState(button, stage);
   return button;
+}
+
+function updateStageButtonState(button, stage) {
+  const stageStateName = getStageState(stage.stage);
+  const label = stage.fuseLabel || `Lunte ${stage.stage}`;
+  const disabled =
+    stageStateName === "locked" || stageStateName === "waiting";
+
+  button.dataset.state = stageStateName;
+  button.setAttribute("aria-disabled", disabled ? "true" : "false");
+  button.setAttribute("aria-label", `${label}, ${stateLabel(stageStateName)}`);
+  button.querySelector(".stage__icon").textContent = stateIcon(stageStateName);
+  button.querySelector(".stage__hint").textContent = stateLabel(stageStateName);
+}
+
+function refreshStageStates() {
+  document.querySelectorAll(".stage").forEach((button) => {
+    const stageNumber = Number(button.dataset.stage);
+    const stage = gameState.stages.find((entry) => entry.stage === stageNumber);
+
+    if (stage) {
+      updateStageButtonState(button, stage);
+    }
+  });
 }
 
 function updateStatus() {
