@@ -38,10 +38,10 @@
     },
     {
       "stage": 5,
-      "type": "mc",
+      "type": "text",
       "question": "Wie heißt der Brauch, bei dem flüssiges Blei in kaltes Wasser gegossen wird?",
-      "options": ["Kaffeesatzlesen", "Gläserrücken", "Bleigießen", "Kartenlegen"],
-      "correctIndex": 2,
+      "answers": ["Bleigießen", "Bleigiessen"],
+      "placeholder": "Antwort eintippen …",
       "reward": "🔮 Die Zukunft glüht — Lunte 5 brennt!",
       "fuseLabel": "Lunte 5"
     },
@@ -56,10 +56,11 @@
     },
     {
       "stage": 7,
-      "type": "mc",
-      "question": "Was bedeutet es, wenn man zu Silvester einen Schornsteinfeger trifft?",
-      "options": ["Pech", "Regen", "Besuch", "Glück"],
-      "correctIndex": 3,
+      "type": "speedclick",
+      "question": "Zünde die fünf Raketen in der richtigen Reihenfolge!",
+      "instruction": "Klicke die Raketen aufsteigend an: 1 → 5. Wenn es dir zu schnell geht, spiele ohne Zeitdruck.",
+      "rocketCount": 5,
+      "timeLimitSeconds": 15,
       "reward": "🍀 Glück sprüht — Lunte 7 brennt!",
       "fuseLabel": "Lunte 7"
     },
@@ -83,10 +84,10 @@
     },
     {
       "stage": 10,
-      "type": "mc",
+      "type": "text",
       "question": "Wie nennt man den Zeitpunkt exakt um 0 Uhr?",
-      "options": ["Mittag", "Morgengrauen", "Abendbrot", "Mitternacht"],
-      "correctIndex": 3,
+      "answers": ["Mitternacht"],
+      "placeholder": "Antwort eintippen …",
       "reward": "🌙 Mitternacht naht — Lunte 10 gezündet!",
       "fuseLabel": "Lunte 10"
     },
