@@ -7,6 +7,9 @@ const FINALE_PALETTES = [
   ["#e8ecf5", "#c9d3e8", "#ffffff"],
 ];
 
+const FINALE_COUNTDOWN_MS = 3000;
+const FINALE_END_MS = 12000;
+
 const finaleElements = {
   dialog: document.getElementById("finale"),
   canvas: document.getElementById("finale-canvas"),
@@ -28,6 +31,7 @@ function showFinale() {
   finaleElements.countdown.hidden = false;
   finaleElements.countdown.textContent = "3";
   finaleElements.title.hidden = true;
+  finaleElements.title.classList.remove("finale__title--growing");
   finaleElements.subtitle.hidden = true;
   finaleElements.actions.hidden = true;
   finaleElements.skip.hidden = false;
@@ -53,9 +57,21 @@ function showFinaleResult() {
   revealFinaleContent();
 }
 
-function revealFinaleContent() {
-  finaleElements.countdown.hidden = true;
+function startFinaleTitleGrowth() {
   finaleElements.title.hidden = false;
+  finaleElements.title.classList.remove("finale__title--growing");
+  void finaleElements.title.offsetWidth;
+  finaleElements.title.classList.add("finale__title--growing");
+}
+
+function finalizeFinaleTitle() {
+  finaleElements.title.hidden = false;
+  finaleElements.title.classList.remove("finale__title--growing");
+}
+
+function revealFinaleContent() {
+  finalizeFinaleTitle();
+  finaleElements.countdown.hidden = true;
   finaleElements.subtitle.hidden = false;
   finaleElements.actions.hidden = false;
   finaleElements.skip.hidden = true;
@@ -145,7 +161,16 @@ function finaleLoop(state, time) {
 
   updateCountdown(elapsed);
 
-  if (elapsed >= 3000 && elapsed < 12000 && time - state.lastBurstAt > 380) {
+  if (elapsed >= FINALE_COUNTDOWN_MS && finaleElements.title.hidden) {
+    startFinaleTitleGrowth();
+  }
+
+  const lastBurstAt = FINALE_END_MS - 1500;
+  if (
+    elapsed >= FINALE_COUNTDOWN_MS &&
+    elapsed < lastBurstAt &&
+    time - state.lastBurstAt > 380
+  ) {
     spawnBurst(state);
     if (Math.random() > 0.55) {
       spawnBurst(state);
@@ -155,11 +180,8 @@ function finaleLoop(state, time) {
 
   updateParticles(state, deltaSeconds);
 
-  if (elapsed >= 11000 && finaleElements.title.hidden) {
+  if (elapsed >= FINALE_END_MS) {
     revealFinaleContent();
-  }
-
-  if (elapsed >= 15000) {
     state.running = false;
     finaleState = null;
     return;
@@ -197,7 +219,7 @@ function spawnBurst(state) {
   for (let index = 0; index < particleCount; index += 1) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 60 + Math.random() * 190;
-    const life = 1.1 + Math.random() * 0.7;
+    const life = 1.0 + Math.random() * 0.4;
 
     state.particles.push({
       x: originX,

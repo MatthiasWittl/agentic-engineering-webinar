@@ -15,8 +15,10 @@
   Antwortprüfung (Groß-/Kleinschreibung, ß/ss, Leerraum)
 - Raketen-Mini-Game für Stufe 7 ergänzt: Reihenfolge, Zeitlimit,
   Tastaturbedienung und „Ohne Zeitdruck“
-- Mitternachts-Finale mit Countdown, Canvas-Feuerwerk und „Frohes Neues
+- Mitternachts-Finale mit Countdown, Canvas-Feuerwerk und „Frohes neues
   Jahr!“-Gruß ergänzt
+- Der Finale-Schriftzug wächst während des Feuerwerks langsam aus dem
+  Hintergrund und ist zum Ende der Raketen-Animation voll lesbar
 - „Finale ansehen“-Button für abgeschlossene Batterien ergänzt
 - Datums-Logik final geprüft (31.12./1.1. spielbar, sonst gesperrt)
 - Lokale Profile ergänzt: Profil wechseln, anlegen (max. 6) und löschen

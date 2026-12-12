@@ -1420,11 +1420,37 @@ body {
   margin: 0;
   color: var(--gold-200);
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-size: clamp(2.4rem, 10vw, 4.4rem);
   line-height: 1.05;
   text-shadow: 0 0 50px rgba(255, 200, 87, 0.6);
   text-wrap: balance;
-  animation: title-in 0.6s ease-out;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.finale__title--growing {
+  will-change: transform, opacity, filter;
+  animation: finale-title-grow 9000ms cubic-bezier(0.22, 0.61, 0.24, 1) both;
+}
+
+@keyframes finale-title-grow {
+  0% {
+    opacity: 0;
+    transform: scale(0.16);
+    filter: blur(10px);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
 }
 
 .finale__subtitle {
@@ -1432,6 +1458,7 @@ body {
   margin: 0;
   color: var(--ink-300);
   text-wrap: pretty;
+  animation: finale-fade-in 0.5s ease-out;
 }
 
 .finale__actions {
@@ -1440,6 +1467,7 @@ body {
   justify-content: center;
   gap: 10px;
   margin-top: 8px;
+  animation: finale-fade-in 0.5s ease-out;
 }
 
 .finale__skip {
@@ -1460,14 +1488,12 @@ body {
   }
 }
 
-@keyframes title-in {
+@keyframes finale-fade-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

@@ -104,7 +104,9 @@ project-sylvester-feuerwerk/
 - [ ] „Ohne Zeitdruck spielen“ blendet den Zeitbalken aus und hebt das Limit
       auf; ohne Häkchen läuft die 15-Sekunden-Anzeige.
 - [ ] Nach Lunte 12 startet das Mitternachts-Finale automatisch
-      (Countdown, Feuerwerk, „Frohes Neues Jahr!“).
+      (Countdown, Feuerwerk, „Frohes neues Jahr!“).
+- [ ] Der Finale-Schriftzug wächst während des Feuerwerks aus dem Hintergrund
+      und ist zum Ende der Raketen-Animation voll lesbar.
 - [ ] „Überspringen“ zeigt den Gruß sofort; „Neue Runde“ setzt den
       Fortschritt zurück; „Feuerwerk schließen“ behält ihn.
 - [ ] „Finale ansehen“ erscheint, sobald alle zwölf Lunten gezündet sind.
