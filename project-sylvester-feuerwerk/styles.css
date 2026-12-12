@@ -511,23 +511,70 @@ body {
   opacity: 0;
 }
 
-.stage__blast {
+.stage__sparkler {
   position: absolute;
   top: 50%;
   right: 0;
-  width: 36px;
-  height: 36px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  margin-right: -2.5px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fff 0%,
-    #ffe9b8 30%,
-    rgba(255, 200, 87, 0.75) 55%,
-    transparent 72%
-  );
+  background: #fff;
   opacity: 0;
   pointer-events: none;
-  transform: translate(50%, -50%) scale(0.15);
+  filter: drop-shadow(0 0 4px rgba(255, 200, 87, 0.85));
+  box-shadow:
+    0 0 8px 2px rgba(255, 233, 184, 0.95),
+    10px -12px 0 0 #fff,
+    16px -2px 0 1px #ffd98a,
+    8px 14px 0 0 #ffe9b8,
+    22px 8px 0 0 #fff,
+    26px -10px 0 1px #ffc857,
+    2px -20px 0 0 #fff,
+    30px 2px 0 0 #ffd98a,
+    14px -18px 0 0 #fff,
+    24px 20px 0 0 #ffe9b8,
+    34px 12px 0 1px #ffc857,
+    4px 22px 0 0 #fff,
+    -8px -10px 0 0 #ffd98a,
+    -10px 8px 0 0 #fff,
+    40px -4px 0 0 #fff;
+}
+
+.stage__sparkler::before,
+.stage__sparkler::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+}
+
+.stage__sparkler::before {
+  box-shadow:
+    -12px -6px 0 0 #ffd98a,
+    18px -14px 0 0 #fff,
+    6px -24px 0 0 #ffe9b8,
+    32px 6px 0 0 #fff,
+    12px 24px 0 0 #ffd98a,
+    -14px 16px 0 0 #fff,
+    44px 10px 0 0 #ffe9b8;
+}
+
+.stage__sparkler::after {
+  box-shadow:
+    -18px 4px 0 0 #fff,
+    8px -8px 0 0 #ffc857,
+    26px -2px 0 0 #fff,
+    20px -22px 0 0 #ffd98a,
+    38px -12px 0 0 #fff,
+    16px 28px 0 0 #ffe9b8,
+    -4px 20px 0 0 #fff;
 }
 
 .stage--burning .stage__burn {
@@ -535,9 +582,18 @@ body {
   box-shadow: 0 0 16px 5px rgba(255, 200, 87, 0.8);
 }
 
-.stage--burning .stage__blast {
-  animation: fuse-blast 750ms ease-out forwards;
-  animation-delay: 560ms;
+.stage--burning .stage__sparkler {
+  animation: sparkler-flicker 900ms ease-out forwards;
+}
+
+.stage--burning .stage__sparkler::before {
+  animation: sparkler-flicker 620ms ease-out forwards;
+  animation-delay: 80ms;
+}
+
+.stage--burning .stage__sparkler::after {
+  animation: sparkler-flicker 760ms ease-out forwards;
+  animation-delay: 140ms;
 }
 
 .stage--burning .stage__particle {
@@ -633,17 +689,32 @@ body {
   }
 }
 
-@keyframes fuse-blast {
+@keyframes sparkler-flicker {
   0% {
     opacity: 0;
-    transform: translate(50%, -50%) scale(0.15);
+    transform: scale(0.55);
   }
-  25% {
+  8% {
     opacity: 1;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  32% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0.5;
   }
   100% {
     opacity: 0;
-    transform: translate(50%, -50%) scale(3.4);
+    transform: scale(1.25);
   }
 }
 

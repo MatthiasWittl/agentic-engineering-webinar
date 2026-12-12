@@ -26,5 +26,5 @@
   erlaubt
 - Fragefenster schließt bei richtiger Antwort sofort; Zündanimation und
   Belohnungs-Toast starten danach, das Finale folgt anschließend
-- Zündanimation deutlich vergrößert: großer Blitz am Luntenende, mehr und
-  größere Funken, stärkerer Glow und kurzer Puls der Karte
+- Zündanimation deutlich vergrößert: Wunderkerzen-Funkencluster am Luntenende,
+  mehr und größere Funken, stärkerer Glow und kurzer Puls der Karte
