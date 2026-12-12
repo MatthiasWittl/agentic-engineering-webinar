@@ -10,8 +10,15 @@ const gameState = {
 };
 
 function loadProgress(totalStages) {
+  gameState.solvedStages = new Set();
+
+  const profile = getActiveProfile();
+  if (!profile) {
+    return;
+  }
+
   try {
-    const rawProgress = localStorage.getItem(APP_CONFIG.storageKey);
+    const rawProgress = appStorage.get(progressStorageKey(profile.id));
     if (!rawProgress) {
       return;
     }
@@ -29,28 +36,29 @@ function loadProgress(totalStages) {
     );
   } catch (error) {
     console.warn("Fortschritt konnte nicht geladen werden.", error);
-    localStorage.removeItem(APP_CONFIG.storageKey);
+    appStorage.remove(progressStorageKey(profile.id));
   }
 }
 
 function saveProgress() {
+  const profile = getActiveProfile();
+  if (!profile) {
+    return;
+  }
+
   const payload = {
     solvedStages: [...gameState.solvedStages].sort((a, b) => a - b),
     updatedAt: new Date().toISOString(),
   };
 
-  try {
-    localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(payload));
-  } catch (error) {
-    console.warn("Fortschritt konnte nicht gespeichert werden.", error);
-  }
+  appStorage.set(progressStorageKey(profile.id), JSON.stringify(payload));
 }
 
 function resetProgress() {
-  try {
-    localStorage.removeItem(APP_CONFIG.storageKey);
-  } catch (error) {
-    console.warn("Fortschritt konnte nicht zurückgesetzt werden.", error);
+  const profile = getActiveProfile();
+
+  if (profile) {
+    appStorage.remove(progressStorageKey(profile.id));
   }
 
   gameState.solvedStages.clear();

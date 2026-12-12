@@ -11,6 +11,13 @@ const uiElements = {
   errorDetail: document.getElementById("error-detail"),
   retryButton: document.getElementById("retry-button"),
   dialog: document.getElementById("question-dialog"),
+  profileSelect: document.getElementById("profile-select"),
+  newProfileButton: document.getElementById("new-profile-button"),
+  deleteProfileButton: document.getElementById("delete-profile-button"),
+  profileHint: document.getElementById("profile-hint"),
+  profileDialog: document.getElementById("profile-dialog"),
+  profileNameInput: document.getElementById("profile-name"),
+  profileFeedback: document.getElementById("profile-feedback"),
 };
 
 function escapeHtml(value) {
@@ -128,6 +135,79 @@ function updateCountdownNote() {
   uiElements.countdownNote.textContent = noteIsVisible
     ? "Zu früh dran — die Batterie zündet erst am 31.12. und am 1.1.!"
     : "";
+}
+
+function renderProfileControls() {
+  const select = uiElements.profileSelect;
+  select.innerHTML = "";
+
+  profileState.profiles.forEach((profile) => {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = profile.name;
+    option.selected = profile.id === profileState.activeId;
+    select.appendChild(option);
+  });
+
+  const atLimit = profileState.profiles.length >= MAX_PROFILES;
+  const onlyOne = profileState.profiles.length <= 1;
+
+  uiElements.newProfileButton.disabled = atLimit;
+  uiElements.deleteProfileButton.disabled = onlyOne;
+
+  let hint = "";
+
+  if (atLimit) {
+    hint = `Maximal ${MAX_PROFILES} Profile — lösche ein Profil, um ein neues anzulegen.`;
+    uiElements.newProfileButton.setAttribute(
+      "aria-describedby",
+      "profile-hint"
+    );
+  } else {
+    uiElements.newProfileButton.removeAttribute("aria-describedby");
+  }
+
+  if (onlyOne) {
+    hint = hint
+      ? `${hint} Mindestens ein Profil muss bleiben.`
+      : "Mindestens ein Profil muss bleiben.";
+    uiElements.deleteProfileButton.setAttribute(
+      "aria-describedby",
+      "profile-hint"
+    );
+  } else {
+    uiElements.deleteProfileButton.removeAttribute("aria-describedby");
+  }
+
+  uiElements.profileHint.textContent = hint;
+  uiElements.profileHint.hidden = !hint;
+}
+
+function openProfileDialog() {
+  if (profileState.profiles.length >= MAX_PROFILES) {
+    return;
+  }
+
+  uiElements.profileNameInput.value = "";
+  clearProfileFeedback();
+  uiElements.profileDialog.showModal();
+  window.setTimeout(() => uiElements.profileNameInput.focus(), 60);
+}
+
+function closeProfileDialog() {
+  if (uiElements.profileDialog.open) {
+    uiElements.profileDialog.close();
+  }
+}
+
+function showProfileFeedback(message) {
+  uiElements.profileFeedback.textContent = message;
+  uiElements.profileFeedback.dataset.tone = "error";
+}
+
+function clearProfileFeedback() {
+  uiElements.profileFeedback.textContent = "";
+  delete uiElements.profileFeedback.dataset.tone;
 }
 
 function showToast(message) {
