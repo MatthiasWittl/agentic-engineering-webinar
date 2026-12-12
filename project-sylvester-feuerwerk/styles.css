@@ -501,16 +501,43 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
-  height: 4px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--gold-300);
-  box-shadow: 0 0 7px var(--gold-400);
+  box-shadow:
+    0 0 10px var(--gold-400),
+    0 0 22px rgba(255, 154, 60, 0.75);
   opacity: 0;
+}
+
+.stage__blast {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    #ffe9b8 30%,
+    rgba(255, 200, 87, 0.75) 55%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, -50%) scale(0.15);
 }
 
 .stage--burning .stage__burn {
   animation: fuse-burn 900ms ease-out forwards;
+  box-shadow: 0 0 16px 5px rgba(255, 200, 87, 0.8);
+}
+
+.stage--burning .stage__blast {
+  animation: fuse-blast 750ms ease-out forwards;
+  animation-delay: 560ms;
 }
 
 .stage--burning .stage__particle {
@@ -518,37 +545,63 @@ body {
 }
 
 .stage__particle:nth-child(1) {
-  --tx: 16px;
-  --ty: -14px;
+  --tx: 26px;
+  --ty: -22px;
   animation-delay: 600ms;
 }
 
 .stage__particle:nth-child(2) {
-  --tx: 12px;
-  --ty: 10px;
+  --tx: 18px;
+  --ty: 18px;
   animation-delay: 630ms;
 }
 
 .stage__particle:nth-child(3) {
-  --tx: 24px;
+  --tx: 36px;
   --ty: -4px;
   animation-delay: 660ms;
 }
 
 .stage__particle:nth-child(4) {
-  --tx: 8px;
-  --ty: -20px;
+  --tx: 12px;
+  --ty: -32px;
   animation-delay: 690ms;
 }
 
 .stage__particle:nth-child(5) {
-  --tx: 20px;
-  --ty: 16px;
+  --tx: 32px;
+  --ty: 24px;
   animation-delay: 720ms;
 }
 
+.stage__particle:nth-child(6) {
+  --tx: 30px;
+  --ty: -26px;
+  animation-delay: 585ms;
+}
+
+.stage__particle:nth-child(7) {
+  --tx: 42px;
+  --ty: 2px;
+  animation-delay: 615ms;
+}
+
+.stage__particle:nth-child(8) {
+  --tx: 14px;
+  --ty: 28px;
+  animation-delay: 645ms;
+}
+
+.stage__particle:nth-child(9) {
+  --tx: 44px;
+  --ty: -12px;
+  animation-delay: 675ms;
+}
+
 .stage--burning {
-  animation: stage-flare 900ms ease-out;
+  animation:
+    stage-flare 900ms ease-out,
+    stage-pop 420ms ease-out;
 }
 
 @keyframes fuse-burn {
@@ -580,16 +633,42 @@ body {
   }
 }
 
+@keyframes fuse-blast {
+  0% {
+    opacity: 0;
+    transform: translate(50%, -50%) scale(0.15);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(50%, -50%) scale(3.4);
+  }
+}
+
 @keyframes stage-flare {
   0% {
     box-shadow:
-      0 0 0 0 rgba(255, 200, 87, 0.55),
+      0 0 0 0 rgba(255, 200, 87, 0.7),
+      0 0 45px rgba(255, 154, 60, 0.55),
       var(--shadow-card);
   }
   100% {
     box-shadow:
-      0 0 0 16px rgba(255, 200, 87, 0),
+      0 0 0 30px rgba(255, 200, 87, 0),
+      0 0 0 0 rgba(255, 154, 60, 0),
       var(--shadow-card);
+  }
+}
+
+@keyframes stage-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.035);
   }
 }
 

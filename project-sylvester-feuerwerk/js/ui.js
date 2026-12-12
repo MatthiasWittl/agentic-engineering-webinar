@@ -97,7 +97,12 @@ function renderStageButton(stage) {
       <span class="stage__fuse" aria-hidden="true">
         <span class="stage__burn"></span>
         <span class="stage__spark"></span>
+        <span class="stage__blast"></span>
         <span class="stage__particles">
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
+          <span class="stage__particle"></span>
           <span class="stage__particle"></span>
           <span class="stage__particle"></span>
           <span class="stage__particle"></span>
