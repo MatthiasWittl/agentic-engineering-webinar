@@ -11,6 +11,7 @@ const APP_CONFIG = {
   storageKey: "sylvester-progress-v1",
   stagesUrl: "/stages",
   toastDurationMs: 2500,
+  ignitionDurationMs: 1400,
 };
 
 (function applyUrlOverrides() {

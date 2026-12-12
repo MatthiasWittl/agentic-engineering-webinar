@@ -788,6 +788,27 @@ body {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
+/* Waiting (fuse is still burning) */
+
+.stage[data-state="waiting"] {
+  cursor: progress;
+  border-color: rgba(255, 200, 87, 0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(40, 32, 18, 0.9),
+    rgba(18, 15, 10, 0.94)
+  );
+}
+
+.stage[data-state="waiting"] .stage__hint {
+  color: var(--ink-300);
+}
+
+.stage[data-state="waiting"] .stage__spark {
+  background: var(--ember-500);
+  box-shadow: 0 0 10px rgba(255, 154, 60, 0.6);
+}
+
 /* Ready */
 
 .stage[data-state="ready"] {

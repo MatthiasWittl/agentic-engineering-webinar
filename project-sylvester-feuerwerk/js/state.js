@@ -9,6 +9,32 @@ const gameState = {
   solvedStages: new Set(),
 };
 
+/**
+ * While a solved fuse is still burning, the next stage is deliberately not
+ * playable yet. This in-memory lock bridges the animation.
+ */
+const ignitionState = {
+  activeStage: null,
+};
+
+function startIgnitionLock(stageNumber) {
+  ignitionState.activeStage = stageNumber;
+}
+
+function endIgnitionLock() {
+  ignitionState.activeStage = null;
+}
+
+function isIgnitionBlocking() {
+  return ignitionState.activeStage !== null;
+}
+
+function getIgnitionTargetStage() {
+  return ignitionState.activeStage === null
+    ? null
+    : ignitionState.activeStage + 1;
+}
+
 function loadProgress(totalStages) {
   gameState.solvedStages = new Set();
 
@@ -62,6 +88,7 @@ function resetProgress() {
   }
 
   gameState.solvedStages.clear();
+  endIgnitionLock();
 }
 
 function isSolved(stageNumber) {
@@ -83,6 +110,10 @@ function canPlayStage(stageNumber) {
   }
 
   if (isSolved(stageNumber)) {
+    return false;
+  }
+
+  if (isIgnitionBlocking() && stageNumber === getIgnitionTargetStage()) {
     return false;
   }
 

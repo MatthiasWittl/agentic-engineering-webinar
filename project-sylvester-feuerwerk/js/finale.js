@@ -27,6 +27,13 @@ function showFinale() {
     return;
   }
 
+  if (
+    gameState.stages.length === 0 ||
+    gameState.solvedStages.size !== gameState.stages.length
+  ) {
+    return;
+  }
+
   finaleElements.dialog.showModal();
   finaleElements.countdown.hidden = false;
   finaleElements.countdown.textContent = "3";

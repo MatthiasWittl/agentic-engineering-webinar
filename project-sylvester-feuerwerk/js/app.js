@@ -141,6 +141,10 @@ function onDeleteProfileClicked() {
 }
 
 function refreshAfterProfileChange(message) {
+  endIgnitionLock();
+  document
+    .querySelectorAll(".stage--burning")
+    .forEach((button) => button.classList.remove("stage--burning"));
   loadProgress(gameState.stages.length);
   renderProfileControls();
   renderBattery();

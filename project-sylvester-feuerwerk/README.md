@@ -33,6 +33,8 @@ Dann <http://localhost:3012> öffnen.
   eigenen Fortschritt; „Neu starten“ wirkt nur auf das aktive Profil.
 - Klick auf eine zündbare Lunte öffnet die Aufgabe. Eine richtige Antwort
   zündet sie, eine falsche lässt sie bereit — erneuter Versuch ist möglich.
+- Während die Lunte brennt, zeigt die nächste Lunte „einen Moment“ und ist
+  noch nicht wählbar; erst nach der Animation wird sie „zünden“.
 - Aufgabentypen: Multiple Choice, Texteingabe (Stufen 5 und 10) und das
   Raketen-Mini-Game (Stufe 7, inklusive Schalter „Ohne Zeitdruck spielen“).
 - Nach der letzten Lunte startet das Mitternachts-Finale; „Finale ansehen“
@@ -89,7 +91,8 @@ project-sylvester-feuerwerk/
 - [ ] Falsche Antwort: freundlicher Hinweis, Lunte bleibt bereit, erneuter
       Versuch möglich.
 - [ ] Richtige Antwort: Lunte wird gezündet, Belohnung erscheint, nächste
-      Lunte wird zündbar.
+      Lunte zeigt kurz „einen Moment“ und wird erst nach der Zündanimation
+      zündbar.
 - [ ] Die Batterie lässt sich lückenlos von Lunte 1 bis 12 durchspielen.
 - [ ] Nach einem Reload bleibt der Fortschritt erhalten.
 - [ ] „Neu starten“ fragt nach Bestätigung und setzt den Fortschritt zurück.
